@@ -1,0 +1,133 @@
+openapi: 3.1.0
+info:
+  title: CU Lost & Found API
+  version: 1.0.0
+  description: API for Chandigarh University's lost and found management system.
+servers:
+  - url: http://localhost:4000/api
+paths:
+  /auth/register:
+    post:
+      summary: Register a student, faculty member, or admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, phone, password, department]
+              properties:
+                role:
+                  type: string
+                  enum: [student, faculty, admin]
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                phone:
+                  type: string
+                password:
+                  type: string
+                department:
+                  type: string
+      responses:
+        "201":
+          description: Auth tokens and user profile
+  /auth/login:
+    post:
+      summary: Login using university email or phone number
+  /auth/otp/request:
+    post:
+      summary: Send OTP to phone number
+  /auth/otp/verify:
+    post:
+      summary: Verify OTP and upgrade verification status
+  /items:
+    get:
+      summary: List item reports
+      parameters:
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [lost, found]
+        - in: query
+          name: q
+          schema:
+            type: string
+    post:
+      summary: Create lost or found report
+      security:
+        - bearerAuth: []
+  /items/ai/suggest:
+    post:
+      summary: Suggest category, tags, and refined description
+      security:
+        - bearerAuth: []
+  /items/uploads/config:
+    get:
+      summary: Read image upload configuration
+      security:
+        - bearerAuth: []
+  /search/natural:
+    get:
+      summary: Natural language search over item reports
+  /search/matches/{reportId}:
+    get:
+      summary: Get matches associated with a report
+      parameters:
+        - in: path
+          name: reportId
+          required: true
+          schema:
+            type: string
+  /chat/conversations:
+    get:
+      summary: List current user conversations
+      security:
+        - bearerAuth: []
+    post:
+      summary: Start a secure conversation
+      security:
+        - bearerAuth: []
+  /chat/conversations/{id}/messages:
+    get:
+      summary: Retrieve conversation messages
+      security:
+        - bearerAuth: []
+    post:
+      summary: Send masked chat message
+      security:
+        - bearerAuth: []
+  /claims:
+    post:
+      summary: Submit a proof-based claim
+      security:
+        - bearerAuth: []
+  /claims/{id}/review:
+    patch:
+      summary: Approve or reject claim as admin
+      security:
+        - bearerAuth: []
+  /notifications:
+    get:
+      summary: List user notifications
+      security:
+        - bearerAuth: []
+  /admin/dashboard:
+    get:
+      summary: Admin analytics overview
+      security:
+        - bearerAuth: []
+  /support/assistant:
+    post:
+      summary: Ask the in-app support assistant
+      security:
+        - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: cu-lost-found-api
+    runtime: docker
+    dockerfilePath: apps/api/Dockerfile
+    rootDir: .
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+  - type: web
+    name: cu-lost-found-web
+    runtime: docker
+    dockerfilePath: apps/web/Dockerfile
+    rootDir: .
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://cu-lost-found-api.onrender.com/api

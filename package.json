@@ -1,0 +1,18 @@
+{
+  "name": "cu-lost-found-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace @cu-lf/api run dev",
+    "dev:web": "npm --workspace @cu-lf/web run dev",
+    "dev:mobile": "npm --workspace @cu-lf/mobile run start",
+    "build:api": "npm --workspace @cu-lf/api run build",
+    "build:web": "npm --workspace @cu-lf/web run build",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@cu-lf/shared": ["../../packages/shared/src"],
+      "@cu-lf/shared/*": ["../../packages/shared/src/*"]
+    },
+    "typeRoots": [
+      "./src/types",
+      "../../node_modules/@types"
+    ]
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}
+

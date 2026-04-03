@@ -1,0 +1,68 @@
+{
+  "users": [
+    {
+      "role": "student",
+      "name": "Aman Sharma",
+      "email": "aman.sharma@cumail.in",
+      "phone": "+919876543210",
+      "department": "Computer Science",
+      "trustScore": 88,
+      "trustLevel": "gold",
+      "verificationStatus": "kyc_verified"
+    },
+    {
+      "role": "faculty",
+      "name": "Dr. Neha Bedi",
+      "email": "neha.bedi@cumail.in",
+      "phone": "+919988776655",
+      "department": "Student Affairs",
+      "trustScore": 91,
+      "trustLevel": "gold",
+      "verificationStatus": "kyc_verified"
+    },
+    {
+      "role": "admin",
+      "name": "Campus Admin",
+      "email": "admin@cumail.in",
+      "phone": "+919000000000",
+      "department": "IT Operations",
+      "trustScore": 100,
+      "trustLevel": "gold",
+      "verificationStatus": "kyc_verified"
+    }
+  ],
+  "reports": [
+    {
+      "type": "lost",
+      "itemName": "Black Leather Wallet",
+      "category": "Wallet",
+      "description": "Black wallet with CU student ID and SBI debit card inside.",
+      "location": "Library",
+      "date": "2026-03-26T08:30:00.000Z"
+    },
+    {
+      "type": "found",
+      "itemName": "Wallet Found Near Library Bench",
+      "category": "Wallet",
+      "description": "Found a black wallet beside the bench opposite the circulation desk.",
+      "location": "Library",
+      "date": "2026-03-26T09:20:00.000Z"
+    },
+    {
+      "type": "lost",
+      "itemName": "Blue JBL Earbuds Case",
+      "category": "Electronics",
+      "description": "Lost blue JBL earbuds charging case near the food court.",
+      "location": "Food Court",
+      "date": "2026-03-24T13:00:00.000Z"
+    }
+  ],
+  "claims": [
+    {
+      "itemName": "Black Leather Wallet",
+      "claimant": "Aman Sharma",
+      "status": "under_review",
+      "proofDescription": "Contains CU ID with initials AS and an SBI debit card ending in 3384."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-03-31T17:01:37.007Z",
+  "github": {
+    "username": "ahsanarshiyan2-lgtm",
+    "repository": "cu-lost-found-platform",
+    "url": "https://github.com/ahsanarshiyan2-lgtm/cu-lost-found-platform"
+  },
+  "instructions": {
+    "step1": "Install Git: https://git-scm.com/download/win",
+    "step2": "Create repo at: https://github.com/new",
+    "step3": "Name it: cu-lost-found-platform",
+    "step4": "In Git Bash, run the commands below:",
+    "commands": [
+      "cd c:\\Users\\hp\\OneDrive\\Documents\\cu-lost-found-platform",
+      "git init",
+      "git config user.email \"ahsanarshiyan2@gmail.com\"",
+      "git config user.name \"ahsanarshiyan2-lgtm\"",
+      "git add .",
+      "git commit -m \"Initial commit - Production Ready\"",
+      "git remote add origin https://github.com/ahsanarshiyan2-lgtm/cu-lost-found-platform.git",
+      "git branch -M main",
+      "git push -u origin main"
+    ]
+  }
+}

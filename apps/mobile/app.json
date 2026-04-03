@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "CU Lost & Found",
+    "slug": "cu-lost-found",
+    "scheme": "culostfound",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.cumail.lostfound"
+    },
+    "android": {
+      "package": "in.cumail.lostfound",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F766E"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
