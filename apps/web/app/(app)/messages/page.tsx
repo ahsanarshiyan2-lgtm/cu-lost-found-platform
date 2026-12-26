@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { mockMessages } from "@cu-lf/shared";
+import { mockMessages, type ConversationPreview } from "@cu-lf/shared";
 import { getConversations } from "../../../lib/api";
 import { loadSession } from "../../../lib/session";
 import { AppShell } from "../../../components/app-shell";
 
 export default function MessagesPage() {
-  const [conversations, setConversations] = useState([]);
+  const [conversations, setConversations] = useState<ConversationPreview[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedConvo, setSelectedConvo] = useState<any>(null);
 
