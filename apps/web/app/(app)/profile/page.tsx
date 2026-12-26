@@ -48,10 +48,10 @@ export default function ProfilePage() {
     }
   };
 
-  if (loading) return <AppShell title="Profile"> <div className="card panel">⏳ Loading profile...</div></AppShell>;
+  if (loading) return <AppShell title="Profile" description="Manage your account details."> <div className="card panel">⏳ Loading profile...</div></AppShell>;
 
   return (
-    <AppShell title="Your Profile">
+    <AppShell title="Your Profile" description="Manage your account details.">
       <section className="card panel">
         <div className="eyebrow">Account</div>
         <h2 className="section-title">Your information</h2>

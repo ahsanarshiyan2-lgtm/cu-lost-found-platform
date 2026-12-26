@@ -1,4 +1,13 @@
-import type { AuthResponse, ItemFormInput } from "@cu-lf/shared";
+import type {
+  AnalyticsSnapshot,
+  AppNotification,
+  AuthResponse,
+  ConversationPreview,
+  ItemFormInput,
+  ItemReport,
+  MatchCandidate,
+  UserProfile
+} from "@cu-lf/shared";
 import { mockAnalytics, mockConversations, mockMatches, mockNotifications, mockReports } from "@cu-lf/shared";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001/api";
@@ -81,45 +90,45 @@ export const askAssistant = (token: string, question: string) =>
 
 // Dashboard data fetching
 export const getReports = (token: string) =>
-  apiRequest("/items", {
+  apiRequest<ItemReport[]>("/items", {
     method: "GET",
     token
   }).catch(() => mockReports);
 
 export const getMatches = (token: string) =>
-  apiRequest("/matches", {
+  apiRequest<MatchCandidate[]>("/matches", {
     method: "GET",
     token
   }).catch(() => mockMatches);
 
 export const getNotifications = (token: string) =>
-  apiRequest("/notifications", {
+  apiRequest<AppNotification[]>("/notifications", {
     method: "GET",
     token
   }).catch(() => mockNotifications);
 
 export const getConversations = (token: string) =>
-  apiRequest("/chat/conversations", {
+  apiRequest<ConversationPreview[]>("/chat/conversations", {
     method: "GET",
     token
   }).catch(() => mockConversations);
 
 // Admin functions
 export const getAdminAnalytics = (token: string) =>
-  apiRequest("/admin/analytics", {
+  apiRequest<AnalyticsSnapshot>("/admin/analytics", {
     method: "GET",
     token
   }).catch(() => mockAnalytics);
 
 export const getPendingReports = (token: string) =>
-  apiRequest("/admin/reports/pending", {
+  apiRequest<ItemReport[]>("/admin/reports/pending", {
     method: "GET",
     token
   }).catch(() => mockReports.filter((r) => r.status === "approved" || r.status === "matched"));
 
 // User profile
 export const getUserProfile = (token: string) =>
-  apiRequest("/users/me", {
+  apiRequest<UserProfile | null>("/users/me", {
     method: "GET",
     token
   }).catch(() => null);
